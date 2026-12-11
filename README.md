@@ -7,7 +7,9 @@
 Подключитесь к роутеру по SSH и выполните:
 
 ```sh
-curl -fLsS https://github.com/PLSHKF/PodkopSubscribe/releases/download/v1.0.0/luci-app-podkop-subscription_1.0.0-1_all.ipk -o /tmp/luci-app-podkop-subscription_1.0.0-1_all.ipk && opkg install /tmp/luci-app-podkop-subscription_1.0.0-1_all.ipk
+curl -fLsS https://github.com/PLSHKF/PodkopSubscribe/releases/download/v1.0.1/install.sh -o /tmp/podkop-subscribe-install.sh && sh /tmp/podkop-subscribe-install.sh
 ```
 
-Пакет проверен на OpenWrt 24.10 с Podkop 0.7.22. Для установки нужны `curl`, `opkg`, установленный Podkop и доступ роутера к GitHub. После установки откройте «Службы → Подписка Podkop» в LuCI.
+Установщик выбирает `opkg` или `apk` и проверяет SHA-256 пакета. Требуются OpenWrt, установленный Podkop, `curl` и доступ к GitHub. Ветка `opkg` проверена на Cudy с OpenWrt 24.10, ветка `apk` — в изолированной среде OpenWrt 25.12.6.
+
+После установки откройте «Службы → Подписка Podkop» в LuCI.
